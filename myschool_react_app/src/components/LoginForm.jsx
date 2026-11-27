@@ -1,22 +1,16 @@
 import {useState} from 'react';
-import {useNavigate} from 'react-router';
 import useForm from '../hooks/formHooks';
-import {useAuthentication} from '../hooks/apiHooks';
+import {useUserContext} from '../hooks/contextHooks';
 
 const LoginForm = () => {
-  const navigate = useNavigate();
-  const {postLogin} = useAuthentication();
+  const {handleLogin} = useUserContext();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const doLogin = async (inputs) => {
     setError('');
     setBusy(true);
     try {
-      const result = await postLogin(inputs);
-      if (!result.token) throw new Error('Login response has no token');
-      localStorage.setItem('token', result.token);
-      console.log('Login successful');
-      navigate('/');
+      await handleLogin(inputs);
     } catch (err) {
       setError(err.message);
     } finally {
