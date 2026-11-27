@@ -4,11 +4,12 @@ import fetchData from '../utils/fetchData';
 const mediaApi = import.meta.env.VITE_MEDIA_API;
 const authApi = import.meta.env.VITE_AUTH_API;
 
-const useMedia = () => {
+const useMedia = (load = true) => {
   const [mediaArray, setMediaArray] = useState([]);
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!load) return;
     let active = true;
     const getMedia = async () => {
       try {
@@ -28,9 +29,24 @@ const useMedia = () => {
     };
     getMedia();
     return () => { active = false; };
-  }, []);
+  }, [load]);
 
-  return {mediaArray, error};
+  const postMedia = async (file, inputs, token) => {
+    const body = {
+      filename: file.filename,
+      filesize: file.filesize,
+      media_type: file.media_type,
+      title: inputs.title,
+      description: inputs.description,
+    };
+    return fetchData(mediaApi + '/media', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Authorization: `Bearer ${token}`},
+      body: JSON.stringify(body),
+    });
+  };
+
+  return {mediaArray, error, postMedia};
 };
 
 const postLogin = async (inputs) => fetchData(authApi + '/auth/login', {
@@ -50,4 +66,24 @@ const getUserByToken = async (token) => fetchData(authApi + '/users/token', {
   });
 const useUser = () => ({getUserByToken, postUser});
 
-export {useMedia, useAuthentication, useUser};
+const useFile = () => {
+  const postFile = async (file, token) => {
+    const data = new FormData();
+    data.append('file', file);
+    const result = await fetchData(import.meta.env.VITE_UPLOAD_SERVER + '/upload', {
+      method: 'POST',
+      headers: {Authorization: `Bearer ${token}`},
+      body: data,
+    });
+    const uploaded = result.data ?? result.file ?? result;
+    if (!uploaded.filename) throw new Error('Upload response has no filename');
+    return {
+      filename: uploaded.filename,
+      filesize: uploaded.filesize ?? uploaded.size ?? file.size,
+      media_type: uploaded.media_type ?? uploaded.mimetype ?? file.type,
+    };
+  };
+  return {postFile};
+};
+
+export {useMedia, useAuthentication, useUser, useFile};
