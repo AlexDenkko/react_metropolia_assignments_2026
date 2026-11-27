@@ -18,6 +18,8 @@ const MediaRow = ({item}) => {
 
       <td>{item.media_type}</td>
 
+      <td>{item.username}</td>
+
       <td>
         <Link to="/single" state={item}>
           Show

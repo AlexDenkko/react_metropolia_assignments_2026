@@ -1,27 +1,13 @@
-import {useState, useEffect} from 'react';
 import MediaRow from '../components/MediaRow';
-import fetchData from '../utils/fetchData';
+import {useMedia} from '../hooks/apiHooks';
 
 const Home = () => {
-  const [mediaArray, setMediaArray] = useState([]);
-
-  useEffect(() => {
-    const getMedia = async () => {
-      try {
-        const json = await fetchData('test.json');
-        setMediaArray(json);
-        console.log(json);
-      } catch (error) {
-        console.error('Error getting media:', error);
-      }
-    };
-
-    getMedia();
-  }, []);
+  const {mediaArray, error} = useMedia();
 
   return (
     <>
       <h2>My Media</h2>
+      {error && <p role="alert">{error}</p>}
 
       <table>
         <thead>
@@ -32,6 +18,7 @@ const Home = () => {
             <th>Created at</th>
             <th>Filesize</th>
             <th>Media type</th>
+            <th>Owner</th>
             <th>Action</th>
           </tr>
         </thead>

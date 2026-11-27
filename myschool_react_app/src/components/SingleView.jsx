@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 
 const SingleView = ({item, setSelectedItem}) => {
+  if (!item) return null;
+
   return (
     <dialog open={Boolean(item)} className="single-view">
       <button className="close-button" onClick={() => setSelectedItem(null)}>
@@ -10,6 +12,7 @@ const SingleView = ({item, setSelectedItem}) => {
       <h2>{item.title}</h2>
 
       <p>{item.description}</p>
+      <p>Owner: {item.username}</p>
 
       {item.media_type.startsWith('image/') && (
         <img src={item.filename} alt={item.title} />
