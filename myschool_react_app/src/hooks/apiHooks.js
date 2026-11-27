@@ -33,4 +33,23 @@ const useMedia = () => {
   return {mediaArray, error};
 };
 
-export {useMedia};
+const useAuthentication = () => {
+  const postLogin = async (inputs) => fetchData(authApi + '/auth/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(inputs),
+  });
+  return {postLogin};
+};
+
+const getUserByToken = async (token) => fetchData(authApi + '/users/token', {
+    headers: {Authorization: `Bearer ${token}`},
+  });
+  const postUser = async (inputs) => fetchData(authApi + '/users', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(inputs),
+  });
+const useUser = () => ({getUserByToken, postUser});
+
+export {useMedia, useAuthentication, useUser};
