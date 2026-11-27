@@ -25,8 +25,8 @@ const RegisterForm = () => {
 
   return (
     <>
-      <h1>Register</h1>
-      <form onSubmit={handleSubmit}>
+      <h1 className="mb-5 text-2xl font-bold">Register</h1>
+      <form className="max-w-lg space-y-4 rounded-xl border border-slate-200 p-5 shadow-sm [&_label]:mb-1 [&_label]:block [&_label]:font-medium [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-300 [&_input]:p-2 [&_textarea]:w-full [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:p-2" onSubmit={handleSubmit}>
         <div>
           <label htmlFor="registeruser">Username</label>
           <input id="registeruser" name="username" type="text" autoComplete="username"
@@ -42,9 +42,9 @@ const RegisterForm = () => {
           <input id="registerpassword" name="password" type="password" autoComplete="new-password"
             value={inputs.password} onChange={handleInputChange} required />
         </div>
-        <button type="submit" disabled={busy}>Register</button>
+        <button className="rounded-md bg-slate-800 px-4 py-2 text-white hover:bg-slate-600 disabled:opacity-50" type="submit" disabled={busy}>Register</button>
       </form>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="mt-3 text-slate-700" role="status">{message}</p>}
     </>
   );
 };

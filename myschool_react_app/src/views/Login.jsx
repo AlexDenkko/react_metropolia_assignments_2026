@@ -7,7 +7,7 @@ const Login = () => {
   return (
     <>
       {register ? <RegisterForm /> : <LoginForm />}
-      <button type="button" onClick={() => setRegister((value) => !value)}>
+      <button className="mt-4 rounded-md border border-slate-300 px-4 py-2 hover:bg-slate-100" type="button" onClick={() => setRegister((value) => !value)}>
         {register ? 'Go to login' : 'Create account'}
       </button>
     </>

@@ -8,9 +8,13 @@ const fetchData = async (url, options = {}) => {
     } catch {
       // The server did not return JSON.
     }
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
-  return response.json();
+  if (response.status === 204) return null;
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 };
 
 export default fetchData;

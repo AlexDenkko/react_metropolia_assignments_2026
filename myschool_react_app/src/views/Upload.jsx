@@ -54,8 +54,8 @@ const Upload = () => {
 
   return (
     <>
-      <h1>Upload</h1>
-      <form onSubmit={handleSubmit}>
+      <h1 className="mb-5 text-2xl font-bold">Upload</h1>
+      <form className="max-w-lg space-y-4 rounded-xl border border-slate-200 p-5 shadow-sm [&_label]:mb-1 [&_label]:block [&_label]:font-medium [&_input]:w-full [&_input]:rounded-md [&_input]:border [&_input]:border-slate-300 [&_input]:p-2 [&_textarea]:w-full [&_textarea]:rounded-md [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:p-2" onSubmit={handleSubmit}>
         <div><label htmlFor="title">Title</label>
           <input id="title" name="title" type="text" value={inputs.title}
             onChange={handleInputChange} minLength={4} required /></div>
@@ -68,11 +68,11 @@ const Upload = () => {
         {file && preview ? (file.type.startsWith('video/') ?
           <video src={preview} width="200" controls /> :
           <img src={preview} alt="Preview" width="200" />) : <p>Choose an image or video.</p>}
-        <div><button type="submit" disabled={busy || !file || inputs.title.trim().length < 4}>
+        <div><button className="rounded-md bg-slate-800 px-4 py-2 text-white hover:bg-slate-600 disabled:opacity-50" type="submit" disabled={busy || !file || inputs.title.trim().length < 4}>
           {busy ? 'Uploading...' : 'Upload'}
         </button></div>
       </form>
-      {error && <p role="alert">{error}</p>}
+      {error && <p className="mt-3 text-red-700" role="alert">{error}</p>}
     </>
   );
 };
